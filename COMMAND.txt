@@ -1,0 +1,415 @@
+# SENTINEL X — LANDING PAGE, DASHBOARD & NAVIGATION CORRECTION
+
+Act as a senior frontend architect, React engineer, UI/UX designer, and frontend integration specialist.
+
+You are working on my existing project:
+
+`D:\Projects\SENTINEL-X`
+
+Your task is to AUDIT AND CORRECT the current implementation. Do not rebuild the project from scratch. Do not delete working components or unnecessarily replace the existing design.
+
+## 1. UNDERSTAND THE CURRENT PROBLEM
+
+There are two major problems in the current implementation.
+
+### Problem A — Missing section number 06
+
+The landing page currently displays this navigation:
+
+- 02 Intelligence
+- 03 Methodology
+- 04 Surface
+- 05 Findings
+- 07 Scan
+
+But the landing page contains a section:
+
+`06 — HOW IT WORKS`
+
+The top navigation skips number 06.
+
+The page also displays `01 / 08`, but the actual numbered section structure is inconsistent.
+
+Your tasks:
+
+1. Inspect the complete landing page component.
+2. Identify every numbered section.
+3. Identify every navigation link and its corresponding section ID.
+4. Correct the numbering.
+5. Add the missing 06 navigation link for How It Works.
+6. Verify that every navigation link scrolls to the correct section.
+7. Ensure the active section indicator works correctly if implemented.
+8. Do not invent unnecessary sections just to fill a number.
+9. If there are seven actual sections, correct the total count. If there are eight, identify and properly number all eight.
+
+The numbering, navigation and section indicators must remain consistent.
+
+## 2. SEPARATE THE LANDING PAGE FROM THE DASHBOARD
+
+This is the most important requirement.
+
+I want TWO COMPLETELY SEPARATE EXPERIENCES.
+
+### A. Public Marketing Landing Page
+
+Route: `/`
+
+This page must remain a public-facing product introduction.
+
+It should contain:
+
+1. Header and navigation.
+2. Hero section.
+3. Security intelligence overview.
+4. Methodology.
+5. Attack surface overview.
+6. Vulnerability categories.
+7. Seven-stage scanning pipeline.
+8. Scan configuration preview or an appropriate final call-to-action.
+9. Sign-in / Get Started actions.
+10. Footer.
+
+The landing page should NOT contain the entire operational dashboard appended at the bottom.
+
+Do not place the sidebar, dashboard metrics, operational module cards, backend activity feed, or full application workspace inside the landing page.
+
+Keep the existing black-and-white editorial design.
+
+### B. Actual Security Operations Dashboard
+
+Route: `/dashboard`
+
+This must be a dedicated application page.
+
+It must not be a section of the landing page.
+
+It should load independently and have its own application layout.
+
+The dashboard should be the first page users see after successful sign-in.
+
+Expected navigation:
+
+- `/` → Public landing page
+- `/signin` → Sign-in page
+- `/dashboard` → Main operations dashboard
+- `/scans` → Scan Center
+- `/scans/new` → New Scan
+- `/scans/:scanId` → Scan Details
+- `/scans/:scanId/monitor` → Scan Monitoring
+- `/attack-surface` → Attack Surface
+- `/attack-surface/:endpointId` → Endpoint Details
+- `/vulnerabilities` → Findings
+- `/vulnerabilities/:findingId` → Finding Details
+- `/http-inspector` → HTTP Inspector
+- `/security-analysis` → Security Analysis
+- `/scan-comparison` → Scan Comparison
+- `/retesting` → Vulnerability Retesting
+- `/reports` → Reports
+- `/reports/:reportId` → Report Details
+- `/history` → Scan History
+- `/assets` → Asset Management
+- `/settings` → Settings
+
+Use the existing React Router setup. Avoid duplicate routes and conflicting layouts.
+
+## 3. DASHBOARD DESIGN
+
+Create a professional Security Operations Hub.
+
+The dashboard must use a clean, monochrome, high-contrast visual system.
+
+Colors:
+
+- Background: #050505
+- Sidebar: #0B0B0B
+- Cards: #111111
+- Secondary surfaces: #191919
+- Primary text: #FFFFFF
+- Secondary text: #B5B5B5
+- Muted text: #777777
+- Borders: #292929
+
+Typography:
+
+- Headings: Space Grotesk
+- Body: Inter
+- Technical information: JetBrains Mono
+
+Avoid excessive neon, cyberpunk styling, unnecessary gradients, and oversized decorative elements.
+
+The dashboard layout should contain:
+
+### Sidebar
+
+SENTINEL X logo and navigation grouped into:
+
+CONTROL
+- Operations Hub
+- Scan Center
+- New Scan
+- Scan Monitoring
+
+DISCOVERY & TRIAGE
+- Attack Surface
+- Findings
+- HTTP Inspector
+- Security Analysis
+
+VERIFICATION & OPERATIONS
+- Scan Comparison
+- Retesting
+- Reports
+- Scan History
+- Assets
+- Settings
+
+The sidebar must support:
+- Desktop expanded layout.
+- Collapsed desktop layout if practical.
+- Mobile drawer navigation.
+- Clearly highlighted active route.
+- Working navigation links.
+
+### Main Dashboard
+
+Header:
+- Current page title.
+- Search interface.
+- Backend connection indicator.
+- New Scan action.
+- User/account area if authentication exists.
+
+Dashboard sections:
+
+A. Welcome / Overview
+- Security Operations Hub.
+- Short explanation.
+- Last updated timestamp only when available from backend.
+
+B. Quick Actions
+- Start New Scan.
+- View Findings.
+- View Attack Surface.
+- Generate Report.
+
+Each action must navigate to the correct functional route.
+
+C. Live Backend Metrics
+Display these metrics only when returned by the actual backend:
+
+- Total Scans
+- Completed Scans
+- Running Scans
+- Failed Scans
+- Confirmed Findings
+- Critical Findings
+- High-Risk Findings
+- Registered Applications
+
+D. Dedicated Modules
+
+Display all 12 operational modules:
+
+01 Scan Center
+02 Attack Surface
+03 Vulnerability Findings
+04 Scan Monitoring
+05 HTTP Inspector
+06 Security Analysis
+07 Scan Comparison
+08 Vulnerability Retesting
+09 Security Reports
+10 Scan History
+11 Asset Management
+12 Settings
+
+Each module card must:
+- Have a meaningful description.
+- Show its integration status.
+- Navigate to its dedicated route.
+- Never claim functionality that is not implemented.
+
+E. Recent Activity
+Show actual backend scan events, findings, and report activity when available.
+
+If no records exist, display a genuine empty state.
+
+## 4. BACKEND CONNECTION — FRONTEND RESPONSIBILITY ONLY
+
+My friend is responsible for the Python backend and scanner.
+
+I am responsible for the frontend.
+
+Do not build or modify the Python backend.
+
+Do not invent API endpoints and pretend they are confirmed.
+
+First inspect the existing frontend API service and identify which endpoints are assumptions versus confirmed backend contracts.
+
+Use a configurable API base URL.
+
+For example:
+
+`VITE_API_BASE_URL=http://localhost:8000`
+
+However, do not assume this is the correct address until the backend contract is confirmed.
+
+Create or maintain a clean frontend API service that handles:
+
+- Connection errors.
+- Request timeouts.
+- HTTP errors.
+- JSON parsing errors.
+- Loading states.
+- Empty responses.
+- Authentication errors.
+- Unavailable endpoints.
+
+The health indicator must reflect an actual health-check response.
+
+Do not show BACKEND ONLINE unless a real request succeeds.
+
+Do not show BACKEND OFFLINE merely because the dashboard has no data; distinguish connection failure from an empty database.
+
+Do not invent endpoint routes, response fields, scan IDs, or backend status values.
+
+If the API contract is missing, create a clear integration-pending state and document exactly what information is needed from my friend.
+
+Do not add fake API data.
+
+## 5. REMOVE THE CONFLICTING DEMO BEHAVIOUR
+
+The current landing page says:
+
+`FRONTEND-ONLY · DEMO DATA MODE`
+
+The scan form says:
+
+`Submitting this form runs a simulated frontend demonstration.`
+
+The dashboard, meanwhile, says:
+
+`Backend Offline`
+
+These messages create confusion.
+
+Correct the experience:
+
+- Clearly identify the landing page as a product preview if it contains illustrative examples.
+- Do not represent example numbers as actual scanner results.
+- Remove fake scan execution.
+- Remove fake progress percentages.
+- Remove random findings.
+- Remove simulated backend activity.
+- Do not display demo metrics as live metrics.
+- Do not claim a scan has started unless the actual backend confirms it.
+- Use integration-pending states wherever real backend functionality is not yet connected.
+
+Persisted backend data is the only valid source for actual operational metrics, scan history, findings, reports, and endpoint information.
+
+If illustrative examples are retained on the public landing page, clearly label every example as illustrative and never reuse it as actual dashboard data.
+
+## 6. AUTHENTICATION AND NAVIGATION
+
+Inspect the existing sign-in implementation.
+
+If real authentication is not connected:
+
+- Do not claim that authentication is working.
+- Do not use hardcoded demo credentials as real authentication.
+- Clearly mark the integration as pending.
+- Do not falsely protect pages using a fake session.
+
+Once actual authentication is connected, successful sign-in should redirect to `/dashboard`.
+
+Provide a suitable route guard architecture without inventing a working authentication system.
+
+## 7. RESPONSIVE DESIGN
+
+Test and improve:
+
+- 320px
+- 360px
+- 375px
+- 390px
+- 414px
+- 768px
+- 1024px
+- 1366px
+- 1920px
+
+Requirements:
+
+- No horizontal page overflow.
+- Mobile sidebar becomes a usable drawer.
+- Dashboard cards stack appropriately.
+- Tables become mobile-friendly.
+- Buttons have appropriate touch targets.
+- Typography scales fluidly.
+- Landing page and dashboard work independently.
+- Modals and forms fit small screens.
+
+## 8. FUNCTIONALITY VERIFICATION
+
+Check the following:
+
+1. Landing page loads independently at `/`.
+2. Dashboard loads independently at `/dashboard`.
+3. Landing page does not render the dashboard at its bottom.
+4. Sign-in route works without fake authentication.
+5. All sidebar links navigate correctly.
+6. All 12 module cards navigate to their respective routes.
+7. Section 06 appears in the landing page navigation.
+8. All section links scroll to their correct section.
+9. The section count matches the actual sections.
+10. Backend status comes from a real health check.
+11. No fake dashboard metrics are displayed.
+12. No simulated scan progress is displayed.
+13. No fabricated findings or activity are displayed.
+14. Unavailable backend functionality has honest empty or integration-pending states.
+15. All pages are responsive.
+
+Run:
+
+`npx tsc -b`
+
+`npm run lint`
+
+`npm run build`
+
+Fix errors introduced by your changes.
+
+## 9. STRICT DEVELOPMENT RULES
+
+- Preserve the existing project.
+- Do not rebuild everything.
+- Do not replace the existing design with a generic dashboard template.
+- Do not modify my friend's Python backend.
+- Do not create Docker, WSL, CMake, or Python backend infrastructure.
+- Do not fabricate API responses.
+- Do not create fake scans.
+- Do not create fake findings.
+- Do not use simulated progress.
+- Do not report successful integration without actual backend verification.
+- Do not delete working features unnecessarily.
+- Use existing dependencies and components wherever practical.
+- Work in small, verifiable phases.
+
+## 10. REQUIRED FINAL REPORT
+
+When finished, provide:
+
+1. Root cause of the missing 06 navigation link.
+2. Root cause of the dashboard appearing at the bottom of the landing page.
+3. Files modified.
+4. Files created.
+5. Routes verified.
+6. Backend integration status.
+7. Features actually functional.
+8. Features waiting for my friend's API.
+9. TypeScript results.
+10. ESLint results.
+11. Production build results.
+12. Any remaining problems.
+
+IMPORTANT: First inspect the current code and Git status. Then make a plan based on the actual implementation. Do not assume previous work is complete. Preserve working code and report honestly.
